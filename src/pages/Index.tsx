@@ -1,22 +1,24 @@
 import { lazy, Suspense, memo } from "react";
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
-import HomeHero from "@/components/home/HomeHero";
-import CompanyVideoGallery from "@/components/home/CompanyVideoGallery";
-import ProblemTransformationSection from "@/components/home/ProblemTransformationSection";
+import HeroV2 from "@/components/home/HeroV2";
+import TapStory from "@/components/home/TapStory";
 import ContactFormModal from "@/components/ContactFormModal";
 import StickyMobileCTA from "@/components/StickyMobileCTA";
 import { useModal } from "@/contexts/ModalContext";
 
 // Lazy load below-fold sections for better mobile performance
-const IntelligenceAndAIDemo = lazy(() => import("@/components/home/IntelligenceAndAIDemo"));
-const UnifiedDashboardAndCapabilities = lazy(
-  () => import("@/components/home/UnifiedDashboardAndCapabilities")
-);
-const HowIntelligenceAndScale = lazy(() => import("@/components/home/HowIntelligenceAndScale"));
-const TimeBackAndGovernance = lazy(() => import("@/components/home/TimeBackAndGovernance"));
-const PlansTrustAndConversion = lazy(() => import("@/components/home/PlansTrustAndConversion"));
-const PressSection = lazy(() => import("@/components/PressSection"));
+const VehicleProfile = lazy(() => import("@/components/home/VehicleProfile"));
+const AIFleetManager = lazy(() => import("@/components/home/AIFleetManager"));
+const CommandCentreHub = lazy(() => import("@/components/home/CommandCentreHub"));
+const IntelligencePillars = lazy(() => import("@/components/home/IntelligencePillars"));
+const VehicleFinancials = lazy(() => import("@/components/home/VehicleFinancials"));
+const ControlTrust = lazy(() => import("@/components/home/ControlTrust"));
+const BuiltFor = lazy(() => import("@/components/home/BuiltFor"));
+const ScaleSection = lazy(() => import("@/components/home/ScaleSection"));
+const CompanyVideoGallery = lazy(() => import("@/components/home/CompanyVideoGallery"));
+const TrustInfrastructure = lazy(() => import("@/components/home/TrustInfrastructure"));
+const FinalCTA = lazy(() => import("@/components/home/FinalCTA"));
 const FooterSection = lazy(() => import("@/components/FooterSection"));
 
 // Skeleton loader for lazy-loaded sections
@@ -44,26 +46,40 @@ const Index = () => {
       </Helmet>
       <div className="min-h-screen bg-background">
       <Navbar />
-      <HomeHero />
-      <CompanyVideoGallery />
-      <ProblemTransformationSection />
+      <HeroV2 />
+      <TapStory />
       <Suspense fallback={<SectionSkeleton />}>
-        <IntelligenceAndAIDemo />
+        <VehicleProfile />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
-        <UnifiedDashboardAndCapabilities />
+        <AIFleetManager />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
-        <HowIntelligenceAndScale />
+        <CommandCentreHub />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
-        <TimeBackAndGovernance />
+        <IntelligencePillars />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
-        <PlansTrustAndConversion />
+        <VehicleFinancials />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
-        <PressSection />
+        <ControlTrust />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <BuiltFor />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <ScaleSection />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <CompanyVideoGallery />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <TrustInfrastructure />
+      </Suspense>
+      <Suspense fallback={<SectionSkeleton />}>
+        <FinalCTA />
       </Suspense>
       <Suspense fallback={<SectionSkeleton />}>
         <FooterSection />

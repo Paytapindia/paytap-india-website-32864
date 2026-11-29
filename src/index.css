@@ -110,6 +110,15 @@
   50% { transform: perspective(1200px) rotateY(-3deg) rotateX(2deg) translateY(-8px); }
 }
 
+@keyframes nfc-ripple {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.animate-nfc-ripple {
+  animation: nfc-ripple 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

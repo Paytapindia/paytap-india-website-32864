@@ -11,7 +11,7 @@ const navGroups = [
     label: "Platform",
     items: [
       { label: "Paytap Platform Overview", to: "/platform", desc: "Connected fleet, driver, payment & expense OS" },
-      { label: "AI Fleet Manager", to: "/ai-fleet-manager", desc: "Available in Elite · Interactive AI command centre" },
+      { label: "Order Paytap Tags", to: "/checkout", desc: "Activate vehicle payment tags for your fleet" },
       { label: "Trust & Security", to: "/security", desc: "Governance, permissions & RBI-compliant infrastructure" },
     ],
   },
@@ -20,22 +20,15 @@ const navGroups = [
     items: [
       { label: "All Industry Solutions", to: "/solutions", desc: "Transport, last-mile, distribution & enterprise fleets" },
       { label: "Pay at Pump", to: "/pay-at-pump", desc: "Contactless vehicle-linked fuel payments" },
-      { label: "Order Paytap Tags", to: "/checkout", desc: "Activate vehicle payment tags for your fleet" },
     ],
   },
   {
     label: "Resources",
     items: [
-      { label: "How It Works", to: "/how-it-works", desc: "Step-by-step operational walkthrough" },
       { label: "Help Centre & FAQ", to: "/faq", desc: "Common onboarding and operational questions" },
-      { label: "Support", to: "/support", desc: "Reach our support team" },
-    ],
-  },
-  {
-    label: "Company",
-    items: [
       { label: "About Paytap", to: "/about", desc: "Our mission, evolution and company profile" },
       { label: "Newsroom", to: "/newsroom", desc: "Press coverage and announcements" },
+      { label: "Support", to: "/support", desc: "Reach our support team" },
     ],
   },
 ];
@@ -57,6 +50,18 @@ const Navbar = memo(() => {
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+            <Link
+              to="/ai-fleet-manager"
+              className="rounded-lg px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              AI Fleet Manager
+            </Link>
+            <Link
+              to="/how-it-works"
+              className="rounded-lg px-3.5 py-2 text-sm font-medium text-white/85 hover:text-white hover:bg-white/5 transition-colors"
+            >
+              How It Works
+            </Link>
             {navGroups.map((group) => (
               <div
                 key={group.label}
